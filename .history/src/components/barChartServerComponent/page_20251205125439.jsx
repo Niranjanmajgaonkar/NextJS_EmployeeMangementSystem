@@ -1,0 +1,17 @@
+import MonthlySalesChart from "@/components/ecommerce/MonthlySalesChart";
+
+
+
+
+
+export default async function SalesDataServerComponent() {
+  const salesData = [3,1,2,3,4,0,5,2,0,3,0,1];
+
+  const [employeeNames] = await pool.execute("SELECT id , name FROM `employees`WHERE status = 1");
+  return (
+    <div className="p-5">
+      <MonthlySalesChart data={salesData} EmployeeNames={employeeNames}  />
+    </div>
+  );
+}
+
